@@ -1,0 +1,7 @@
+# CONOPT-indstillinger, som @solve læser (optfile = 1). Samme som i GreenREFORMs conopt4.opt.
+
+# Bliv ved med at søge, selv om en grænse rammes
+lmmxsf = 1
+
+# Tolerance for reduceret gradient
+RTREDG = 1.e-9

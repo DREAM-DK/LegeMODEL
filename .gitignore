@@ -1,0 +1,22 @@
+#Ignore file types
+*.pyc
+*.lyx~
+*.gmy
+*.ipynb_checkpoints
+*.g00
+*.lst
+*.gsp
+__pycache__/
+
+#Ignore certain files
+*gamsnext.cmd
+
+#Ignore Word and Excel lock files
+~$*
+
+#Ignore files created when the exercises are run
+Model_CGE/Model/**/LST/
+Model_CGE/Model/**/Expanded/
+Model_CGE/Model/Output/*.gdx
+Model_CGE/Model/Output/*.xlsx
+Model_CGE/Model/**/*.gdx
