@@ -30,9 +30,3 @@ def set_environment_path(gams_path):
     os.environ["GAMS"] = gams_executable_path
 
 set_environment_path(gams_path)
-
-# Changes previous differences file if working on linux - CH
-if platform.system() == "Linux":
-    os.environ["PREV_DIFF_GDX"] = "../../Data/cal_dyn_load/previous_differences_static_calibration_linux.gdx"
-else:
-    os.environ["PREV_DIFF_GDX"] = r"..\..\Data\cal_dyn_load\previous_differences_static_calibration.gdx"
