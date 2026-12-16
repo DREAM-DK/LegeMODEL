@@ -4,7 +4,7 @@
 # Navne:
 #
 # Kør filen fra run.py (cellen "Kør opgave 2") eller med: run("Opgave2/opgave_2_1.gms") fra mappen Model/.
-# Output: Opgave2/LST/opgave_2_1.lst og ../Output/opgave_2_1.gdx.
+# Output: Opgave2/LST/opgave_2_1.lst og de gdx-filer, I selv gemmer i ../Output/ med execute_unload.
 
 $Import ../settings.gms
 
@@ -39,4 +39,3 @@ $Import ../settings.gms
 # ----------------------------------------------------------------------------------------------------------------------
 
 
-execute_unload '../Output/opgave_2_1.gdx';

@@ -4,7 +4,7 @@
 # Navne:
 #
 # Kør filen fra run.py (cellen "Kør opgave 3") eller med: run("Opgave3/opgave_3_2.gms") fra mappen Model/.
-# Output: Opgave3/LST/opgave_3_2.lst, ../Output/opgave_3_2.gdx og ../Output/opgave_32.xlsx.
+# Output: Opgave3/LST/opgave_3_2.lst og de gdx-filer, I selv gemmer i ../Output/ med execute_unload.
 
 $Import ../settings.gms
 
@@ -37,17 +37,6 @@ $Import ../../Data/Opgave3/data_32.gms
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Resultater til Excel (opsætning)
-# ----------------------------------------------------------------------------------------------------------------------
-set objekter "Rækker i output" /
-  Y, w1, w2, L1, L2, C, p, N1, N2, my1, my2, rho1, rho2,
-  rho1w1 "Løn pr. person, type 1", rho2w2 "Løn pr. person, type 2"
-/;
-set eksperiment "Kolonner i output" / baseline, shock1 /;
-parameter output[objekter, eksperiment] "Resultater fra grundforløb og stød";
-
-
-# ----------------------------------------------------------------------------------------------------------------------
 # 3.2.5
 # ----------------------------------------------------------------------------------------------------------------------
 
@@ -56,10 +45,3 @@ parameter output[objekter, eksperiment] "Resultater fra grundforløb og stød";
 # 3.2.6
 # ----------------------------------------------------------------------------------------------------------------------
 
-
-# ----------------------------------------------------------------------------------------------------------------------
-# Resultater til Excel (udskrivning)
-# ----------------------------------------------------------------------------------------------------------------------
-execute_unload '../Output/opgave_3_2.gdx';
-# Excel-filen må ikke være åben, når linjen nedenfor kører.
-execute 'gdxxrw.exe I=../Output/opgave_3_2.gdx O=../Output/opgave_32.xlsx par=output rng=E2!A1';

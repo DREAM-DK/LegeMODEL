@@ -4,7 +4,7 @@
 # Navne:
 #
 # Kør filen fra run.py (cellen "Kør opgave 4") eller med: run("Opgave4/opgave_4_1.gms") fra mappen Model/.
-# Output: Opgave4/LST/opgave_4_1.lst, ../Output/opgave_4_1.gdx og ../Output/opgave_4.xlsx.
+# Output: Opgave4/LST/opgave_4_1.lst og de gdx-filer, I selv gemmer i ../Output/ med execute_unload.
 
 $Import ../settings.gms
 
@@ -14,21 +14,6 @@ $Import ../settings.gms
 # ----------------------------------------------------------------------------------------------------------------------
 # Datafilen definerer sættene i og o og parameteren IO(i,o).
 $Import ../../Data/Opgave4/IOdata1_1.gms
-
-
-# ----------------------------------------------------------------------------------------------------------------------
-# Tabel 1 til Excel (opsætning)
-# ----------------------------------------------------------------------------------------------------------------------
-# Rækkerne følger Tabel 1 i bilag 1.
-# GAMS skelner ikke mellem store og små bogstaver, så rækken pC i tabellen hedder vC her (og ikke pC).
-set raekker "Rækker i Tabel 1" /
-  w, p, pc, w_pc "w/pc", w_p "w/p", Y, L, C, Cf, vC "p*C", pfCf "pf*Cf", X, pX "p*X", N, wN "w*N", A, Phi,
-  EV, EV_P "Priseffekt", EV_I "Indkomsteffekt"
-/;
-set koersel "Kolonner i Tabel 1" /
-  grund_HO, grund_Arm, s1_HO, s1_Arm, s2_HO, s2_Arm, s3_Arm
-/;
-parameter tabel1[raekker, koersel] "Tabel 1, niveauer";
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -50,10 +35,3 @@ parameter tabel1[raekker, koersel] "Tabel 1, niveauer";
 # 4.1.4
 # ----------------------------------------------------------------------------------------------------------------------
 
-
-# ----------------------------------------------------------------------------------------------------------------------
-# Tabel 1 til Excel (udskrivning)
-# ----------------------------------------------------------------------------------------------------------------------
-execute_unload '../Output/opgave_4_1.gdx';
-# Excel-filen må ikke være åben, når linjen nedenfor kører.
-execute 'gdxxrw.exe I=../Output/opgave_4_1.gdx O=../Output/opgave_4.xlsx par=tabel1 rng=Tabel1!A1';
